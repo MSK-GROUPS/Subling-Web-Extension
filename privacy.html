@@ -46,21 +46,18 @@
 
     <h2>2. Local Storage &amp; API Keys</h2>
     <ul>
-      <li>Your extension settings (target language, subtitle styling, enabled state) and any optional AI API keys (Groq, Google Gemini, or OpenRouter) are stored strictly inside your own browser's local storage (<code>chrome.storage.local</code>).</li>
-      <li>API keys are never exposed to web pages and are sent solely from your browser's background script directly to the translation provider you explicitly selected.</li>
+      <li>Your extension settings (target language, subtitle styling, enabled state) and any optional AI API keys (Groq, Google Gemini, or OpenRouter) are stored strictly inside your own browser's local storage.</li>
+      <li>API keys are never exposed to web pages and are sent solely from your browser directly to the translation provider you explicitly selected.</li>
     </ul>
 
     <h2>3. Subtitle Text Processing</h2>
-    <p>When translation is enabled on a video page, only the active subtitle cue text is sent directly from your browser to your chosen translation engine (Google Translate, Groq, Gemini, or OpenRouter) to return the translated caption on screen.</p>
+    <p>When translation is enabled on a video page, only the active subtitle cue text is sent directly from your browser to your chosen translation engine (Google Translate, Groq, Gemini, or OpenRouter) to display the translated caption on screen.</p>
 
     <h2>4. Permissions Used</h2>
     <ul>
       <li><strong>storage:</strong> Saves your preferences and optional API keys locally in your browser.</li>
       <li><strong>Host permissions:</strong> Allows SubLingo to detect subtitle tracks on video pages you visit and request translations directly from the selected translation API.</li>
     </ul>
-
-    <h2>5. Contact</h2>
-    <p>If you have questions about this privacy policy, please open an issue on the SubLingo GitHub repository.</p>
   </div>
 </body>
 </html>
