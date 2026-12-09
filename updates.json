@@ -1,0 +1,12 @@
+{
+  "addons": {
+    "sublingo-translator@sublingo.app": {
+      "updates": [
+        {
+          "version": "1.8.0",
+          "update_link": "https://YOUR_GITHUB_USERNAME.github.io/YOUR_REPO_NAME/downloads/sublingo-firefox.xpi"
+        }
+      ]
+    }
+  }
+}

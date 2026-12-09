@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — SubLingo Subtitle Translator</title>
+  <link rel="icon" type="image/png" href="icons/icon128.png" />
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.7;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    .card {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    h1 { font-size: 28px; margin-top: 0; margin-bottom: 6px; }
+    .meta { color: #64748b; font-size: 13.5px; margin-bottom: 24px; }
+    h2 { font-size: 18px; margin-top: 26px; margin-bottom: 8px; }
+    p, li { color: #334155; font-size: 15px; }
+    ul { padding-left: 20px; }
+    a { color: #2563eb; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .back { display: inline-block; margin-bottom: 18px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <a href="index.html" class="back">&larr; Back to SubLingo</a>
+    <h1>Privacy Policy</h1>
+    <div class="meta">SubLingo — Universal Live Subtitle Translator &bull; Last Updated: December 2026</div>
+
+    <p>SubLingo is designed with strict local-first privacy. We do not collect, store, sell, or transmit your personal data, browsing history, or viewing activity to any developer-owned server.</p>
+
+    <h2>1. Data We Collect</h2>
+    <p><strong>None.</strong> SubLingo has no user accounts, no analytics, no telemetry, no advertising trackers, and no backend servers.</p>
+
+    <h2>2. Local Storage &amp; API Keys</h2>
+    <ul>
+      <li>Your extension settings (target language, subtitle styling, enabled state) and any optional AI API keys (Groq, Google Gemini, or OpenRouter) are stored strictly inside your own browser's local storage (<code>chrome.storage.local</code>).</li>
+      <li>API keys are never exposed to web pages and are sent solely from your browser's background script directly to the translation provider you explicitly selected.</li>
+    </ul>
+
+    <h2>3. Subtitle Text Processing</h2>
+    <p>When translation is enabled on a video page, only the active subtitle cue text is sent directly from your browser to your chosen translation engine (Google Translate, Groq, Gemini, or OpenRouter) to return the translated caption on screen.</p>
+
+    <h2>4. Permissions Used</h2>
+    <ul>
+      <li><strong>storage:</strong> Saves your preferences and optional API keys locally in your browser.</li>
+      <li><strong>Host permissions:</strong> Allows SubLingo to detect subtitle tracks on video pages you visit and request translations directly from the selected translation API.</li>
+    </ul>
+
+    <h2>5. Contact</h2>
+    <p>If you have questions about this privacy policy, please open an issue on the SubLingo GitHub repository.</p>
+  </div>
+</body>
+</html>

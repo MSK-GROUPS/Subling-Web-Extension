@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubLingo — Universal Live Subtitle Translator</title>
+  <meta name="description" content="Watch Crunchyroll, Netflix, Prime Video, JioHotstar, and YouTube with real-time translated subtitles in 20+ languages. Free for PC & Android browsers." />
+  <link rel="icon" type="image/png" href="icons/icon128.png" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --orange: #ea580c;
+      --orange-soft: #fff7ed;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .ver-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .nav-cta {
+      padding: 8px 16px;
+      background: var(--primary);
+      color: #ffffff !important;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    .nav-cta:hover { background: var(--primary-hover); }
+
+    /* Hero */
+    .hero-wrap {
+      background: radial-gradient(ellipse 80% 55% at 50% 0%, #e0ecff 0%, #f8fafc 72%);
+      border-bottom: 1px solid var(--border);
+      padding: 58px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--success);
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 4.2vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span { color: var(--primary); }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 500px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 11px;
+      font-size: 14.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .btn-hero-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-hero-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-hero-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-hero-ghost:hover {
+      background: var(--surface-soft);
+    }
+
+    .platforms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .platform-chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* Interactive Cinema Preview Card */
+    .preview-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .win-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .win-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #e2e8f0;
+    }
+
+    .win-dots span:nth-child(1) { background: #fca5a5; }
+    .win-dots span:nth-child(2) { background: #fcd34d; }
+    .win-dots span:nth-child(3) { background: #86efac; }
+
+    .preview-pills {
+      display: flex;
+      gap: 5px;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-pill.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .video-stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(56, 189, 248, 0.22), transparent 50%),
+        radial-gradient(circle at 75% 40%, rgba(249, 115, 22, 0.18), transparent 45%),
+        linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0b1120 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .video-top-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .sub-box {
+      position: absolute;
+      bottom: 11%;
+      max-width: 78%;
+      background: rgba(0, 0, 0, 0.78);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.4;
+      text-wrap: balance;
+      transition: opacity 0.15s ease;
+    }
+
+    .player-scrub {
+      width: 100%;
+      padding: 10px 14px;
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.65));
+    }
+
+    .scrub-track {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .scrub-fill {
+      width: 64%;
+      height: 100%;
+      background: #f97316;
+      border-radius: 99px;
+    }
+
+    .preview-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-top: 10px;
+      padding: 0 4px;
+    }
+
+    .status-live {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section { padding: 52px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 30px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* Browser Grid */
+    .browser-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .browser-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .browser-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .browser-card.recommended {
+      border: 2px solid var(--primary);
+      box-shadow: 0 12px 32px rgba(37, 99, 235, 0.12);
+    }
+
+    .rec-tag {
+      display: none;
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .browser-card.recommended .rec-tag { display: inline-block; }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .browser-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title-wrap h3 {
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .pill-inline {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .pill-inline.oneclick {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .card-note {
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    /* Install Guide */
+    .guide-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .steps {
+      list-style: none;
+      display: grid;
+      gap: 16px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step strong { display: block; font-size: 14.5px; margin-bottom: 2px; }
+    .step span { font-size: 13.8px; color: var(--text-muted); }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .f-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0;
+      margin-top: 20px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-subtle);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover { color: var(--primary); }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .browser-grid, .features-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero-wrap { padding: 38px 0 42px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="icons/icon128.png" alt="SubLingo Logo" />
+        <span>SubLingo</span>
+        <span class="ver-pill">v1.8.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#download">Browsers</a>
+        <a href="#install">Install Guide</a>
+        <a href="#features">Features</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="#download" class="nav-cta">Get SubLingo</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero-wrap">
+    <div class="container hero-grid">
+      <div class="hero">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          100% Free &bull; PC &amp; Android &bull; Zero Tracking
+        </div>
+        <h1>Live Translated Subtitles, <span>Right Inside Your Player</span></h1>
+        <p>
+          SubLingo translates streaming subtitles in real time across 20+ languages—cleanly muting the original CC and matching native cinema position, shape, and timing.
+        </p>
+        <div class="hero-actions">
+          <a href="#download" class="btn-hero btn-hero-primary">Choose Your Browser</a>
+          <a href="#install" class="btn-hero btn-hero-ghost">How to Install</a>
+        </div>
+        <div class="platforms">
+          <span class="platform-chip">Crunchyroll</span>
+          <span class="platform-chip">Netflix</span>
+          <span class="platform-chip">Prime Video</span>
+          <span class="platform-chip">JioHotstar</span>
+          <span class="platform-chip">YouTube</span>
+          <span class="platform-chip">HTML5 Video</span>
+        </div>
+      </div>
+
+      <!-- Interactive Preview -->
+      <div class="preview-shell" aria-label="Interactive Subtitle Preview">
+        <div class="preview-bar">
+          <div class="win-dots"><span></span><span></span><span></span></div>
+          <div class="preview-pills" role="group" aria-label="Preview Language">
+            <button class="lang-pill" data-lang="en" type="button">Original</button>
+            <button class="lang-pill active" data-lang="ta" type="button">தமிழ்</button>
+            <button class="lang-pill" data-lang="hi" type="button">हिन्दी</button>
+            <button class="lang-pill" data-lang="es" type="button">Español</button>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-top-tag" id="preview-badge">SubLingo Active &bull; Native CC Muted</div>
+          <div class="sub-box" id="preview-sub">உலகில் மந்திரம் இல்லாத ஒரே நபர்?</div>
+          <div class="player-scrub">
+            <div class="scrub-track"><div class="scrub-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="preview-caption">
+          <span>Zero ghost English text behind translation</span>
+          <span class="status-live">Instant Pre-Translation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="download">
+      <div class="section-head">
+        <h2>Download for Your Browser</h2>
+        <p>Pick your PC or Android browser below. No account or subscription required.</p>
+      </div>
+
+      <div class="browser-grid">
+        <!-- Firefox -->
+        <article class="browser-card" id="card-firefox">
+          <span class="rec-tag">Your Browser</span>
+          <div>
+            <div class="card-top">
+              <div class="browser-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9.5" stroke="#ea580c" stroke-width="2.2"/>
+                  <path d="M12 6.4c2.9 0 5.1 2.2 5.1 5.3 0 3.3-2.4 5.9-5.6 5.9-2.7 0-4.6-1.8-4.6-4.4 0-1.6.9-3 2.2-3.7-.3 1 .1 2 1 2.4-.2-1.8.9-3.6 1.9-5.5Z" fill="#f97316"/>
+                </svg>
+              </div>
+              <div class="card-title-wrap">
+                <h3>Firefox (PC &amp; Android)</h3>
+                <span class="pill-inline oneclick">1-Click Direct Install</span>
+              </div>
+            </div>
+            <p class="card-desc">
+              Works on Windows, macOS, Linux, and Firefox for Android. Click once and approve the native Firefox prompt to install immediately.
+            </p>
+          </div>
+          <div>
+            <a id="btn-firefox" href="downloads/sublingo-firefox.xpi" class="btn btn-primary">
+              Install for Firefox
+            </a>
+            <div class="card-note" id="note-firefox">Signed Firefox Add-on (.xpi) &bull; PC &amp; Android</div>
+          </div>
+        </article>
+
+        <!-- Microsoft Edge -->
+        <article class="browser-card" id="card-edge">
+          <span class="rec-tag">Your Browser</span>
+          <div>
+            <div class="card-top">
+              <div class="browser-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9.5" stroke="#0284c7" stroke-width="2.2"/>
+                  <path d="M7.5 13.5c0-3 2.3-5.2 5.3-5.2 2.4 0 4.2 1.4 4.2 3.4 0 1.4-1 2.3-2.5 2.3h-4.1c.3 1.7 1.7 2.7 3.6 2.7 1.2 0 2.3-.4 3.2-1" stroke="#0284c7" stroke-width="2.1" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="card-title-wrap">
+                <h3>Microsoft Edge (PC &amp; Android)</h3>
+                <span class="pill-inline oneclick" id="pill-edge">Official Store / ZIP</span>
+              </div>
+            </div>
+            <p class="card-desc">
+              Full Manifest V3 support on Microsoft Edge desktop and mobile. Seamless automatic updates via Microsoft Edge Add-ons.
+            </p>
+          </div>
+          <div>
+            <a id="btn-edge" href="downloads/SubLingo_Extension_v1.8_Final.zip" class="btn btn-primary">
+              Download for Edge
+            </a>
+            <div class="card-note" id="note-edge">Direct ZIP package (v1.8.0)</div>
+          </div>
+        </article>
+
+        <!-- Chrome, Brave, Opera -->
+        <article class="browser-card" id="card-chromium">
+          <span class="rec-tag">Your Browser</span>
+          <div>
+            <div class="card-top">
+              <div class="browser-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9.5" stroke="#2563eb" stroke-width="2.2"/>
+                  <circle cx="12" cy="12" r="3.6" fill="#2563eb"/>
+                  <path d="M12 8.4h8.5M8.9 13.8 4.6 6.4M15.1 13.8l-4.2 7.4" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="card-title-wrap">
+                <h3>Chrome, Brave &amp; Opera (PC)</h3>
+                <span class="pill-inline">ZIP &bull; 30-Second Setup</span>
+              </div>
+            </div>
+            <p class="card-desc">
+              Download the ZIP package, extract it, and load it directly inside Chrome, Brave, Opera, or Vivaldi using Developer Mode.
+            </p>
+          </div>
+          <div>
+            <a href="downloads/SubLingo_Extension_v1.8_Final.zip" download class="btn btn-secondary">
+              Download PC ZIP (v1.8.0)
+            </a>
+            <div class="card-note">Works on all Chromium desktop browsers</div>
+          </div>
+        </article>
+
+        <!-- Mises / Lemur Android -->
+        <article class="browser-card" id="card-android">
+          <span class="rec-tag">Your Browser</span>
+          <div>
+            <div class="card-top">
+              <div class="browser-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                  <rect x="6.5" y="3" width="11" height="18" rx="2.5" stroke="#059669" stroke-width="2.1"/>
+                  <circle cx="12" cy="17.5" r="1" fill="#059669"/>
+                </svg>
+              </div>
+              <div class="card-title-wrap">
+                <h3>Mises &amp; Lemur (Android)</h3>
+                <span class="pill-inline">Direct .ZIP Load on Phone</span>
+              </div>
+            </div>
+            <p class="card-desc">
+              Using a Chrome-based browser on Android? Download the ZIP once and import it directly inside Mises or Lemur Extensions.
+            </p>
+          </div>
+          <div>
+            <a href="downloads/SubLingo_Extension_v1.8_Final.zip" download class="btn btn-secondary">
+              Download Android ZIP (v1.8.0)
+            </a>
+            <div class="card-note">No unzipping required in Mises / Lemur</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="section-head">
+        <h2>3-Step Quick Install Guide</h2>
+        <p>Select your browser tab for step-by-step instructions.</p>
+      </div>
+
+      <div class="guide-box">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" data-tab="tab-firefox" type="button">Firefox (PC &amp; Android)</button>
+          <button class="tab-btn" data-tab="tab-edge" type="button">Microsoft Edge</button>
+          <button class="tab-btn" data-tab="tab-chromium" type="button">Chrome / Brave / Opera</button>
+          <button class="tab-btn" data-tab="tab-android" type="button">Mises / Lemur (Android)</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-firefox">
+          <ol class="steps">
+            <li class="step">
+              <div class="step-num">1</div>
+              <div>
+                <strong>Click "Install for Firefox" above</strong>
+                <span>Works identically on Firefox Desktop and Firefox for Android.</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num">2</div>
+              <div>
+                <strong>Tap "Continue to Installation" → "Add"</strong>
+                <span>Firefox verifies Mozilla's digital signature and installs SubLingo in one click.</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num">3</div>
+              <div>
+                <strong>Open any video and press Play</strong>
+                <span>Click the SubLingo icon to choose your target language or add an optional free AI key.</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tab-panel" id="tab-edge">
+          <ol class="steps">
+            <li class="step">
+              <div class="step-num">1</div>
+              <div>
+                <strong>Click the Microsoft Edge button above</strong>
+                <span>If the official Edge Add-ons Store link is active, simply click <b>Get</b> for 1-click install.</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num">2</div>
+              <div>
+                <strong>Using the ZIP package instead?</strong>
+                <span>Extract the ZIP, open <code>edge://extensions</code>, and turn on <b>Developer mode</b>.</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num">3</div>
+              <div>
+                <strong>Click "Load unpacked"</strong>
+                <span>Select the extracted folder containing <code>manifest.json</code> and pin SubLingo to your toolbar.</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tab-panel" id="tab-chromium">
+          <ol class="steps">
+            <li class="step">
+              <div class="step-num">1</div>
+              <div>
+                <strong>Download &amp; extract the ZIP</strong>
+                <span>Right-click <code>SubLingo_Extension_v1.8_Final.zip</code> and select <b>Extract All</b>.</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num">2</div>
+              <div>
+                <strong>Open Extensions &amp; enable Developer Mode</strong>
+                <span>Go to <code>chrome://extensions</code> (or <code>brave://extensions</code>) and toggle <b>Developer mode</b> ON.</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num">3</div>
+              <div>
+                <strong>Click "Load unpacked"</strong>
+                <span>Select the extracted folder with <code>manifest.json</code>. Pin SubLingo and press Play!</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="tab-panel" id="tab-android">
+          <ol class="steps">
+            <li class="step">
+              <div class="step-num">1</div>
+              <div>
+                <strong>Download the Android ZIP above</strong>
+                <span>Save <code>SubLingo_Extension_v1.8_Final.zip</code> directly to your phone—no need to unzip.</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num">2</div>
+              <div>
+                <strong>Open Extensions inside Mises or Lemur Browser</strong>
+                <span>Tap the Extensions icon → turn on <b>Developer mode</b> → tap <b>+(from .zip/.crx)</b>.</span>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num">3</div>
+              <div>
+                <strong>Select the ZIP file</strong>
+                <span>SubLingo installs instantly and works across supported streaming websites.</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <h2>Why Viewers Love SubLingo</h2>
+        <p>Designed for crisp cinema readability, instant speed, and complete privacy.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true">&#10003;</div>
+          <h3>Zero Ghost Text</h3>
+          <p>Mutes native player captions cleanly at the network layer so original English text never bleeds behind your translation.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true">&#9635;</div>
+          <h3>Exact Native Positioning</h3>
+          <p>Matches standard bottom CC placement plus full 9-zone ASS alignment, rotation, and vertical writing modes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true">&#9889;</div>
+          <h3>Instant Pre-Translation</h3>
+          <p>Translates lines ahead of playback in the background so subtitles appear in sync with zero waiting.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true">&#127760;</div>
+          <h3>20+ Languages Built In</h3>
+          <p>Auto-detects any source language and translates immediately into Tamil, Hindi, Malayalam, Telugu, Spanish, French, and more.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true">&#10024;</div>
+          <h3>Free Built-In + AI Engines</h3>
+          <p>Works out-of-the-box with free Google Translate, or add your own free Groq, Gemini, or OpenRouter key for natural dialogue.</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon" aria-hidden="true">&#128274;</div>
+          <h3>100% Local Privacy</h3>
+          <p>No tracking, no ads, and no external servers. Saved API keys stay strictly inside your browser's local storage vault.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>SubLingo v1.8.0 &bull; Universal Live Subtitle Translator</div>
+      <div class="footer-links">
+        <a href="#download">Download</a>
+        <a href="#install">Install Guide</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // EASY CONFIG — Paste your Store links here once approved!
+    // =========================================================================
+    const SUBLINGO_CONFIG = {
+      // For Firefox: Upload signed .xpi to downloads/sublingo-firefox.xpi
+      // OR paste your Mozilla AMO store URL here.
+      firefoxInstallUrl: "downloads/sublingo-firefox.xpi",
+
+      // For Microsoft Edge: Paste your Microsoft Edge Add-ons URL once published.
+      // Leave "" to keep direct ZIP download active until then.
+      edgeStoreUrl: ""
+    };
+
+    (function initSubLingoSite() {
+      // 1. Apply Store / Direct links
+      const ffBtn = document.getElementById("btn-firefox");
+      if (SUBLINGO_CONFIG.firefoxInstallUrl) {
+        ffBtn.href = SUBLINGO_CONFIG.firefoxInstallUrl;
+        if (SUBLINGO_CONFIG.firefoxInstallUrl.startsWith("http")) {
+          ffBtn.target = "_blank";
+          ffBtn.rel = "noopener noreferrer";
+        }
+      }
+
+      const edgeBtn = document.getElementById("btn-edge");
+      const edgeNote = document.getElementById("note-edge");
+      const edgePill = document.getElementById("pill-edge");
+      if (SUBLINGO_CONFIG.edgeStoreUrl) {
+        edgeBtn.href = SUBLINGO_CONFIG.edgeStoreUrl;
+        edgeBtn.target = "_blank";
+        edgeBtn.rel = "noopener noreferrer";
+        edgeBtn.textContent = "Install from Edge Add-ons";
+        edgeNote.textContent = "1-Click Official Microsoft Edge Store";
+        edgePill.textContent = "1-Click Official Store";
+      } else {
+        edgeBtn.setAttribute("download", "");
+      }
+
+      // 2. Interactive Subtitle Preview
+      const previewLines = {
+        en: { text: "The only person in the world without magic?", badge: "Original Player CC" },
+        ta: { text: "உலகில் மந்திரம் இல்லாத ஒரே நபர்?", badge: "SubLingo Active • Native CC Muted" },
+        hi: { text: "दुनिया में बिना जादू वाला अकेला इंसान?", badge: "SubLingo Active • Native CC Muted" },
+        es: { text: "¿La única persona en el mundo sin magia?", badge: "SubLingo Active • Native CC Muted" }
+      };
+
+      const subEl = document.getElementById("preview-sub");
+      const badgeEl = document.getElementById("preview-badge");
+      document.querySelectorAll(".lang-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".lang-pill").forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          const item = previewLines[pill.dataset.lang] || previewLines.ta;
+          subEl.textContent = item.text;
+          badgeEl.textContent = item.badge;
+        });
+      });
+
+      // 3. Auto-highlight visitor's browser & matching guide tab
+      const ua = navigator.userAgent || "";
+      const isAndroid = /Android/i.test(ua);
+      const isFirefox = /Firefox|FxiOS/i.test(ua);
+      const isEdge = /Edg|EdgA/i.test(ua);
+
+      let cardId = "card-chromium";
+      let tabId = "tab-chromium";
+
+      if (isFirefox) {
+        cardId = "card-firefox";
+        tabId = "tab-firefox";
+      } else if (isEdge) {
+        cardId = "card-edge";
+        tabId = "tab-edge";
+      } else if (isAndroid) {
+        cardId = "card-android";
+        tabId = "tab-android";
+      }
+
+      const card = document.getElementById(cardId);
+      if (card) card.classList.add("recommended");
+
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      function activateTab(id) {
+        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === id));
+        tabPanels.forEach((p) => p.classList.toggle("active", p.id === id));
+      }
+      tabBtns.forEach((b) => b.addEventListener("click", () => activateTab(b.dataset.tab)));
+      activateTab(tabId);
+    })();
+  </script>
+</body>
+</html>
